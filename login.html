@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Login</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        Employee Management System
+    </div>
+
+    <nav>
+
+        <a href="index.html">HOME</a>
+
+        <a href="register.html">REGISTER</a>
+
+        <a href="login.html">LOGIN</a>
+
+        <a href="admin-login.html">ADMIN LOGIN</a>
+
+    </nav>
+
+</header>
+
+
+<div class="form-container">
+
+    <h1>Employee Login</h1>
+
+    <form onsubmit="employeeLogin(event)">
+
+        <label>Username</label>
+
+       <input
+         type="text"
+         id="username"
+          name="username"
+         placeholder="Enter username"
+          required
+      >
+
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        >
+
+
+        <button type="submit">
+            Login
+        </button>
+
+        <p id="loginMessage"
+           class="error-message">
+        </p>
+
+    </form>
+
+
+    <p>
+        Don't have an account?
+
+        <a href="register.html">
+            Register
+        </a>
+    </p>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

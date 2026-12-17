@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | EMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Employee Management System</div>
+
+    <nav>
+        <a href="employee.html">DASHBOARD</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="attendance.html">ATTENDANCE</a>
+        <a href="leave.html">LEAVE</a>
+        <a href="department.html">DEPARTMENT</a>
+        <a href="#" onclick="logout(); return false;">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <h1>My Profile</h1>
+
+    <section class="profile-card">
+
+        <div class="profile-avatar" id="profileAvatar">E</div>
+
+        <h2 id="profileName">Employee</h2>
+        <p id="profileDesignation">Employee</p>
+
+        <div class="info-grid">
+
+            <p>
+                <strong>Employee ID:</strong>
+                <span id="profileEmployeeId">Not available</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="profileEmail">Not available</span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span id="profilePhone">Not available</span>
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                <span id="profileDepartment">Not assigned</span>
+            </p>
+
+            <p>
+                <strong>Joining Date:</strong>
+                <span id="profileJoiningDate">Not recorded</span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span id="profileStatus">Active</span>
+            </p>
+
+        </div>
+
+        <h2>Edit Profile</h2>
+
+        <form id="editProfileForm" onsubmit="updateEmployeeProfile(event)">
+
+            <label for="editProfileName">Full Name</label>
+            <input type="text" id="editProfileName" required>
+
+            <label for="editProfileEmail">Email</label>
+            <input type="email" id="editProfileEmail" required>
+
+            <label for="editProfilePhone">Phone Number</label>
+            <input
+                type="tel"
+                id="editProfilePhone"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label for="editProfileDepartment">Department</label>
+            <select id="editProfileDepartment" required>
+                <option value="">Select Department</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Customer Support">Customer Support</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Quality Assurance">Quality Assurance</option>
+            </select>
+
+            <label for="editProfileJoiningDate">Joining Date</label>
+            <input type="date" id="editProfileJoiningDate">
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Check whether an employee is logged in
+    if (typeof getActiveEmployee !== "function") {
+        console.error("getActiveEmployee() is missing from script.js");
+        alert("Unable to load employee details. Please check script.js.");
+        return;
+    }
+
+    const employee = getActiveEmployee();
+
+    if (!employee) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    // Get employee information
+    const employeeName =
+        employee.name || employee.fullName || employee.fullname || "Employee";
+
+    const employeeId =
+        employee.id || employee.employeeId || employee.employee_id || "Not available";
+
+    const employeePhone =
+        employee.phone || employee.phoneNumber || employee.phone_number || "";
+
+    const joiningDate =
+        employee.joiningDate || employee.joining_date || "";
+
+    const employeeDepartment =
+        employee.department || "";
+
+    // Display profile information
+    document.getElementById("profileAvatar").textContent =
+        employeeName.trim().charAt(0).toUpperCase();
+
+    document.getElementById("profileName").textContent = employeeName;
+
+    document.getElementById("profileDesignation").textContent =
+        employee.designation || employee.role || "Employee";
+
+    document.getElementById("profileEmployeeId").textContent = employeeId;
+
+    document.getElementById("profileEmail").textContent =
+        employee.email || "Not available";
+
+    document.getElementById("profilePhone").textContent =
+        employeePhone || "Not available";
+
+    document.getElementById("profileDepartment").textContent =
+        employeeDepartment || "Not assigned";
+
+    document.getElementById("profileJoiningDate").textContent =
+        joiningDate || "Not recorded";
+
+    document.getElementById("profileStatus").textContent =
+        employee.status || "Active";
+
+    // Fill the edit form with existing employee information
+    document.getElementById("editProfileName").value =
+        employeeName === "Employee" ? "" : employeeName;
+
+    document.getElementById("editProfileEmail").value =
+        employee.email || "";
+
+    document.getElementById("editProfilePhone").value =
+        employeePhone;
+
+    document.getElementById("editProfileDepartment").value =
+        employeeDepartment;
+
+    document.getElementById("editProfileJoiningDate").value =
+        joiningDate ? joiningDate.substring(0, 10) : "";
+
+});
+</script>
+
+</body>
+</html>

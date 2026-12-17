@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Leave | Employee Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .leave-page {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .leave-card {
+            background: #ffffff;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .leave-card h2 {
+            color: #243b64;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .field-error {
+            display: block;
+            color: #dc2626;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .error-message {
+            color: #dc2626;
+            margin-top: 15px;
+        }
+
+        .success-message {
+            color: #15803d;
+            margin-top: 15px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .leave-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .leave-table th,
+        .leave-table td {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .leave-table th {
+            background: #243b64;
+            color: white;
+        }
+
+        .leave-table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .leave-page {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .leave-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="leave-page">
+
+        <a href="employee.html" class="back-link">
+            &larr; Back to Employee Dashboard
+        </a>
+
+        <section class="leave-card">
+            <h2>Apply for Leave</h2>
+
+            <p>
+                Complete the form below to submit your leave request.
+            </p>
+
+            <form id="leaveForm"
+                  onsubmit="applyLeave(event)"
+                  novalidate>
+
+                <div class="form-group">
+                    <label for="leaveType">Leave Type</label>
+
+                    <select id="leaveType" name="leaveType" required>
+                        <option value="">Select leave type</option>
+                        <option value="Casual Leave">Casual Leave</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Annual Leave">Annual Leave</option>
+                        <option value="Emergency Leave">Emergency Leave</option>
+                    </select>
+
+                    <small class="field-error" id="leaveTypeError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="fromDate">From Date</label>
+
+                    <input type="date"
+                           id="fromDate"
+                           name="fromDate"
+                           required>
+
+                    <small class="field-error" id="fromDateError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="toDate">To Date</label>
+
+                    <input type="date"
+                           id="toDate"
+                           name="toDate"
+                           required>
+
+                    <small class="field-error" id="toDateError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Reason for Leave</label>
+
+                    <textarea id="reason"
+                              name="reason"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Enter your reason for leave"
+                              required></textarea>
+
+                    <small class="field-error" id="reasonError"></small>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Leave Request
+                </button>
+
+                <p id="leaveMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+        </section>
+
+        <section class="leave-card">
+            <h2>My Leave History</h2>
+
+            <div class="table-container">
+                <table class="leave-table">
+                    <thead>
+                        <tr>
+                            <th>Leave Type</th>
+                            <th>From Date</th>
+                            <th>To Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="myLeaveHistory">
+                        <tr>
+                            <td colspan="5">
+                                No leave applications found.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Connect the JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>

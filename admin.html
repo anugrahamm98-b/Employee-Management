@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EMS Admin Panel</div>
+
+    <nav>
+        <a href="admin.html">DASHBOARD</a>
+        <a href="index.html">HOME</a>
+        <a href="#" onclick="adminLogout(); return false;">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="dashboard" id="adminDashboard">
+
+    <h1>Administrator Dashboard</h1>
+    <p class="welcome">Welcome, Administrator 👋</p>
+
+<!-- SUMMARY CARDS -->
+<section class="cards" id="dashboardOverview">
+    <div class="card">
+        <h3>Total Employees</h3>
+        <p class="number" id="employeeCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Departments</h3>
+        <p class="number" id="departmentCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Present Today</h3>
+        <p class="number" id="presentTodayCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Pending Leave Requests</h3>
+        <p class="number" id="leaveRequestCount">0</p>
+    </div>
+</section>
+
+
+    <!-- MANAGEMENT MODULES -->
+
+<section class="quick-links" id="managementModules">
+    <h2>Management Modules</h2>
+
+    <div class="quick-grid">
+        <a href="#" class="quick-card"
+           onclick="showAdminSection('employeeManagement'); return false;">
+            <div class="quick-icon">👥</div>
+            <h3>Employees</h3>
+            <p>Add employees and view full employee details</p>
+        </a>
+
+        <a href="#" class="quick-card"
+           onclick="showAdminSection('departmentManagement'); return false;">
+            <div class="quick-icon">🏢</div>
+            <h3>Departments</h3>
+            <p>View, add, edit and delete departments</p>
+        </a>
+
+        <a href="#" class="quick-card"
+           onclick="showAdminSection('attendanceManagement'); return false;">
+            <div class="quick-icon">📅</div>
+            <h3>Attendance</h3>
+            <p>View and manage attendance records</p>
+        </a>
+
+        <a href="#" class="quick-card"
+           onclick="showAdminSection('leaveRequests'); return false;">
+            <div class="quick-icon">📝</div>
+            <h3>Leave Requests</h3>
+            <p>Review and update employee leave requests</p>
+        </a>
+
+        <a href="#" class="quick-card"
+           onclick="showAdminSection('qrAttendance'); return false;">
+              <div class="quick-icon">📷</div>
+              <h3>QR Attendance</h3>
+              <p>Scan employee ID cards for automatic attendance</p>
+        </a>
+    </div>
+</section>
+
+
+
+    <!-- EMPLOYEE MANAGEMENT -->
+    <section class="dashboard-section" id="employeeManagement"
+        style="display: none;">
+        <h2>Employee Management</h2>
+
+        <form id="addEmployeeForm" onsubmit="addAdminEmployee(event)">
+            <input
+    type="text"
+    id="employeeSearch"
+    placeholder="🔍 Search employees by ID, name, email, department..."
+    oninput="searchAdminEmployees()"
+    style="width: 100%; padding: 12px; margin-bottom: 15px; box-sizing: border-box;"
+>
+            <h3>Add Employee</h3>
+
+            <input id="newEmployeeName" type="text"
+                   placeholder="Employee name" required>
+
+            <input id="newEmployeeEmail" type="email"
+                   placeholder="Employee email" required>
+
+            <input id="newEmployeeDepartment" type="text"
+                   placeholder="Department" required>
+
+            <input id="newEmployeeDesignation" type="text"
+                   placeholder="Designation" required>
+
+            <button type="submit">Add Employee</button>
+        </form>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminEmployeeTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    
+<!-- DEPARTMENTS -->
+<section class="dashboard-section" id="departmentManagement"
+    style="display: none;">
+    <h2>Department Management</h2>
+
+    <!-- ADD DEPARTMENT FORM -->
+    <form id="dashboardDepartmentForm"
+          onsubmit="addDashboardDepartment(event)">
+          <input
+    type="text"
+    id="departmentSearch"
+    placeholder="🔍 Search departments by ID, name, manager, location..."
+    oninput="searchAdminDepartments()"
+    style="width: 100%; padding: 12px; margin-bottom: 15px; box-sizing: border-box;"
+>
+
+        <h3>Add New Department</h3>
+
+        <input type="text"
+               id="dashboardDepartmentName"
+               placeholder="Department name"
+               required>
+
+        <input type="text"
+               id="dashboardDepartmentHead"
+               placeholder="Department manager">
+
+        <input type="text"
+               id="dashboardDepartmentLocation"
+               placeholder="Department location">
+
+        <button type="submit">Add Department</button>
+    </form>
+
+    <!-- DEPARTMENT TABLE -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Department ID</th>
+                    <th>Department</th>
+                    <th>Manager</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminDepartmentTable">
+            </tbody>
+        </table>
+    </div>
+
+    <p id="departmentMessage"></p>
+</section>
+
+
+
+<!-- QR ATTENDANCE SCANNER -->
+
+<section id="qrAttendance" style="display:none;">
+
+    <h2>QR Employee Attendance Scanner</h2>
+
+    <p>Scan employee ID cards to record attendance.</p>
+
+<div class="qr-scanner-panel">
+
+    <h3>Automatic Check-in / Check-out</h3>
+
+    <p>Scan an employee's unique ID card QR code.</p>
+
+    <div id="qrReader"
+         style="width:100%;max-width:450px;margin:20px auto;">
+    </div>
+
+    <div id="qrScanResult">
+        Ready to scan employee ID card.
+    </div>
+
+    <button type="button" onclick="startEmployeeScanner()">
+        Start Scanner
+    </button>
+
+    <button type="button" onclick="stopEmployeeScanner()">
+        Stop Scanner
+    </button>
+
+</div>
+
+
+</section>
+
+
+    <!-- ATTENDANCE -->
+
+<section id="attendanceManagement" style="display: none;">
+    <h2>Attendance Management</h2>
+
+    <input
+        type="text"
+        id="attendanceSearch"
+        placeholder="Search by employee ID or name..."
+        oninput="searchAdminAttendance()"
+    >
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="adminAttendanceTable"></tbody>
+    </table>
+</section>
+
+
+    <!-- LEAVE REQUESTS -->
+    
+<section id="leaveRequests" class="management-section" style="display: none;">
+    <div class="section-heading">
+        <div>
+            <h2>Leave Requests</h2>
+            <p>Review employee applications and manage leave decisions.</p>
+        </div>
+        <span class="section-tag">Leave Management</span>
+    </div>
+
+    <div class="leave-table-card">
+        <div class="table-toolbar">
+            <input
+                type="text"
+                id="leaveSearch"
+                placeholder="Search employee, ID, department..."
+                oninput="searchAdminLeaveRequests()"
+            >
+        </div>
+
+        <div class="table-scroll">
+            <table class="professional-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Employee ID</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Leave Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminLeaveRequests"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+</main>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (localStorage.getItem("adminLoggedIn") !== "true") {
+        window.location.replace("admin-login.html");
+        return;
+    }
+
+    if (typeof loadAdminLeaveRequests === "function") {
+        loadAdminLeaveRequests();
+    }
+
+    if (typeof loadAdminEmployees === "function") {
+        loadAdminEmployees();
+    }
+
+    if (typeof loadDashboardDepartments === "function") {
+    loadDashboardDepartments();
+}
+});
+</script>
+
+</body>
+</html>

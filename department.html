@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Management | Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .department-card {
+            background: white;
+            padding: 24px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .department-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .department-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .department-form button,
+        .department-table button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #2457a7;
+            color: white;
+        }
+
+        .department-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        .department-table th,
+        .department-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .department-table th {
+            background: #2457a7;
+            color: white;
+        }
+
+        .department-table button {
+            background: #c0392b;
+        }
+
+        .department-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* New View Employees button */
+        .view-employees-btn {
+            background: #2457a7;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            margin-top: 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-employees-btn:hover {
+            background: #173d78;
+        }
+
+        .employee-details-card {
+            background: white;
+            padding: 24px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .employee-details-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .employee-details-card p {
+            margin-bottom: 10px;
+        }
+
+        .employee-details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 900px;
+        }
+
+        .employee-details-table th,
+        .employee-details-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .employee-details-table th {
+            background: #2457a7;
+            color: white;
+        }
+
+        .employee-details-table tr:nth-child(even) {
+            background: #f3f6fb;
+        }
+
+        .employee-details-table tr:hover {
+            background: #e8f0fc;
+        }
+
+        .no-employees {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Employee Management System</div>
+
+    <nav id="mainNavigation">
+        <a href="employee.html">DASHBOARD</a>
+        <a href="profile.html">PROFILE</a>
+        <a href="attendance.html">ATTENDANCE</a>
+        <a href="leave.html">LEAVE</a>
+        <a href="department.html">DEPARTMENT</a>
+        <a href="#" onclick="logout(); return false;">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <!-- EMPLOYEE DEPARTMENT VIEW -->
+    <section id="employeeDepartmentView">
+
+        <h1>Department Information</h1>
+
+        <section class="dashboard-section department-card">
+            <h2>My Department</h2>
+
+            <p>
+                <strong>Department ID:</strong>
+                <span id="myDepartmentId">Not assigned</span>
+            </p>
+
+            <p>
+                <strong>Department:</strong>
+                <span id="myDepartmentName">Not assigned</span>
+            </p>
+
+            <p>
+                <strong>Department Manager:</strong>
+                <span id="myDepartmentManager">Not assigned</span>
+            </p>
+
+            <p>
+                <strong>Total Employees:</strong>
+                <span id="myDepartmentEmployeeCount">0</span>
+            </p>
+
+            <!-- NEW BUTTON -->
+            <button
+                type="button"
+                class="view-employees-btn"
+                id="viewEmployeesButton"
+                onclick="toggleDepartmentEmployees()">
+                View Employees
+            </button>
+        </section>
+
+        <!-- NEW EMPLOYEE DETAILS SECTION -->
+        <section
+            id="departmentEmployeesSection"
+            class="employee-details-card hidden">
+
+            <h2>Employees Under My Department</h2>
+
+            <p>
+                <strong>Department:</strong>
+                <span id="employeeListDepartment">Not assigned</span>
+            </p>
+
+            <p>
+                <strong>Total Employees:</strong>
+                <span id="employeeListCount">0</span>
+            </p>
+
+            <div class="department-table-wrapper">
+
+                <table class="employee-details-table">
+
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Designation</th>
+                            <th>Department</th>
+                            <th>Joining Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentEmployeesTableBody">
+                        <tr>
+                            <td colspan="8" class="no-employees">
+                                Click View Employees to see employee details.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+    </section>
+
+
+    <!-- ADMIN DEPARTMENT MANAGEMENT -->
+    <section id="adminDepartmentView" class="hidden">
+
+        <h1>Department Management</h1>
+
+        <h2 style="color: green; background: yellow; padding: 15px;">
+            TEST - DEPARTMENT ADD SECTION
+        </h2>
+
+        <p>Admin can add, view, and delete departments.</p>
+
+        <section class="dashboard-section department-card">
+
+            <h2>Add New Department</h2>
+
+            <form
+                id="departmentForm"
+                class="department-form"
+                onsubmit="addDepartment(event)">
+
+                <input
+                    type="text"
+                    id="departmentName"
+                    name="departmentName"
+                    placeholder="Department name"
+                    required>
+
+                <input
+                    type="text"
+                    id="departmentHead"
+                    name="departmentHead"
+                    placeholder="Department manager">
+
+                <input
+                    type="text"
+                    id="departmentLocation"
+                    name="departmentLocation"
+                    placeholder="Department location">
+
+                <button type="submit">Add Department</button>
+
+            </form>
+
+        </section>
+
+        <section class="dashboard-section department-card">
+
+            <h2>All Departments</h2>
+
+            <div class="department-table-wrapper">
+
+                <table class="department-table">
+
+                    <thead>
+                        <tr>
+                            <th>Department ID</th>
+                            <th>Department</th>
+                            <th>Manager</th>
+                            <th>Location</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentTableBody">
+                        <tr>
+                            <td colspan="5">Loading departments...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+<script>
+
+    let canViewDepartmentEmployees = false;
+
+// Load department information
+document.addEventListener("DOMContentLoaded", function () {
+
+    const isAdmin =
+        localStorage.getItem("adminLoggedIn") === "true";
+
+    const employeeView =
+        document.getElementById("employeeDepartmentView");
+
+    const adminView =
+        document.getElementById("adminDepartmentView");
+
+    const navigation =
+        document.getElementById("mainNavigation");
+
+    if (isAdmin) {
+
+        employeeView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+
+        navigation.innerHTML = `
+            <a href="admin.html">ADMIN DASHBOARD</a>
+            <a href="department.html">DEPARTMENTS</a>
+            <a href="#" onclick="adminLogout(); return false;">LOGOUT</a>
+        `;
+
+        loadDepartments();
+
+    } else {
+
+        const username = localStorage.getItem("loggedInUser");
+
+        if (!username) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        let employee = {};
+
+        try {
+            employee = JSON.parse(
+                localStorage.getItem("currentEmployee") || "{}"
+            );
+        } catch {
+            employee = {};
+        }
+
+        const users = getRegisteredUsers();
+
+        const savedUser = users.find(user =>
+            user.username === username || user.email === username
+        );
+
+        employee = { ...(savedUser || {}), ...employee };
+
+        const departments = getDepartments();
+
+        const departmentName =
+            employee.department || "Not assigned";
+
+        const department = departments.find(item =>
+            (item.name || "").toLowerCase() ===
+            departmentName.toLowerCase()
+        );
+
+        // Only the assigned department manager can view the employee list
+const managerName = department
+    ? (department.head || "").trim().toLowerCase()
+    : "";
+
+const employeeName = (employee.name || "").trim().toLowerCase();
+
+canViewDepartmentEmployees =
+    managerName !== "" && managerName === employeeName;
+
+document.getElementById("viewEmployeesButton").classList.toggle(
+    "hidden",
+    !canViewDepartmentEmployees
+);
+
+        document.getElementById("myDepartmentId").textContent =
+            department ? department.id : "Not assigned";
+
+        document.getElementById("myDepartmentName").textContent =
+            departmentName;
+
+        document.getElementById("myDepartmentManager").textContent =
+            department ? department.head : "Not assigned";
+
+        const employees = getEmployees();
+
+        const departmentEmployees = employees.filter(item =>
+            (item.department || "").toLowerCase() ===
+            departmentName.toLowerCase()
+        );
+
+        document.getElementById("myDepartmentEmployeeCount").textContent =
+            departmentEmployees.length;
+
+    }
+
+});
+
+
+// Display employee details when View Employees is clicked
+function toggleDepartmentEmployees() {
+
+    if (!canViewDepartmentEmployees) {
+    alert("Only your Department Manager can view the employee list.");
+    return;
+}
+
+    const section =
+        document.getElementById("departmentEmployeesSection");
+
+    const button =
+        document.getElementById("viewEmployeesButton");
+
+    if (!section.classList.contains("hidden")) {
+
+        section.classList.add("hidden");
+        button.textContent = "View Employees";
+        return;
+
+    }
+
+    const departmentName =
+        document.getElementById("myDepartmentName").textContent.trim();
+
+    if (!departmentName || departmentName === "Not assigned") {
+        alert("No department has been assigned to this employee.");
+        return;
+    }
+
+    const employees = getEmployees();
+
+    const departmentEmployees = employees.filter(item =>
+        (item.department || "").toLowerCase() ===
+        departmentName.toLowerCase()
+    );
+
+    document.getElementById("employeeListDepartment").textContent =
+        departmentName;
+
+    document.getElementById("employeeListCount").textContent =
+        departmentEmployees.length;
+
+    const tableBody =
+        document.getElementById("departmentEmployeesTableBody");
+
+    tableBody.innerHTML = "";
+
+    if (departmentEmployees.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 8;
+        cell.className = "no-employees";
+        cell.textContent = "No employees found in this department.";
+
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+
+    } else {
+
+        departmentEmployees.forEach(employee => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                employee.id || employee.employeeId || employee.employee_id || "Not available",
+                employee.name || employee.fullName || "Not available",
+                employee.email || "Not available",
+                employee.phone || employee.phoneNumber || employee.phone_number || "Not available",
+                employee.designation || employee.role || "Employee",
+                employee.department || "Not assigned",
+                employee.joiningDate || employee.joining_date || "Not recorded",
+                employee.status || "Active"
+            ];
+
+            values.forEach(value => {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+
+            });
+
+            tableBody.appendChild(row);
+
+        });
+
+    }
+
+    section.classList.remove("hidden");
+    button.textContent = "Hide Employees";
+
+}
+
+</script>
+
+</body>
+</html>

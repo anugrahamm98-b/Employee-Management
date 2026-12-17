@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Employee Management System</div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="register.html">REGISTER</a>
+        <a href="login.html">LOGIN</a>
+        <a href="admin-login.html">ADMIN LOGIN</a>
+    </nav>
+</header>
+
+<div class="form-container">
+
+    <h1>Employee Registration</h1>
+
+    <form onsubmit="employeeRegister(event)">
+
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="regUsername">Username</label>
+        <input
+            type="text"
+            id="regUsername"
+            name="username"
+            placeholder="Create a username"
+            required
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter email"
+            required
+        >
+
+        <label for="phone">Phone Number</label>
+        <input
+            type="text"
+            id="phone"
+            name="phone"
+            placeholder="10 digit phone number"
+            pattern="[0-9]{10}"
+            title="Enter exactly 10 digits"
+            required
+        >
+        
+        <label for="department">Department</label>
+<select id="department" name="department" required>
+    <option value="">Select Department</option>
+    <option value="IT">IT</option>
+    <option value="HR">HR</option>
+    <option value="Finance">Finance</option>
+    <option value="Marketing">Marketing</option>
+    <option value="Sales">Sales</option>
+    <option value="Operations">Operations</option>
+    <option value="Customer Support">Customer Support</option>
+    <option value="Engineering">Engineering</option>
+    <option value="Quality Assurance">Quality Assurance</option>
+</select>
+
+        <label for="regPassword">Password</label>
+        <input
+            type="password"
+            id="regPassword"
+            name="password"
+            placeholder="Create password"
+            minlength="6"
+            required
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm password"
+            required
+        >
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

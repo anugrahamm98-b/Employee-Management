@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard | EMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="employee-dashboard-page">
+
+    <div class="employee-layout">
+
+        <!-- Sidebar -->
+        <aside class="employee-sidebar">
+            <a class="employee-brand" href="employee.html">
+                <span class="brand-icon">EMS</span>
+                <span>Employee Portal</span>
+            </a>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">E</div>
+                <div>
+                    <strong id="sidebarEmployeeName">Employee</strong>
+                    <span>Employee Account</span>
+                </div>
+            </div>
+
+            <nav class="employee-nav">
+                <a class="active" href="employee.html">
+                    <span>⌂</span> Dashboard
+                </a>
+                <a href="profile.html"><span>♙</span> My Profile</a>
+                <a href="attendance.html"><span>▦</span> Attendance</a>
+                <a href="leave.html"><span>▣</span> Leave Management</a>
+                <a href="department.html"><span>▤</span> Department</a>
+                <a href="#" onclick="logout(); return false;">
+                    <span>⇥</span> Logout
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <strong>Better People.</strong>
+                <span>Better Workplace.</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="employee-main">
+
+            <header class="employee-topbar">
+                <div>
+                    <span class="topbar-label">EMPLOYEE WORKSPACE</span>
+                    <h2>Employee Management System</h2>
+                </div>
+                <div class="topbar-profile">
+                    <div class="topbar-avatar" id="topbarAvatar">E</div>
+                    <div>
+                        <strong id="topbarEmployeeName">Employee</strong>
+                        <span>Employee</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="employee-content">
+
+                <!-- Welcome Banner -->
+                <section class="welcome-banner">
+                    <div class="welcome-avatar" id="welcomeAvatar">E</div>
+                    <div class="welcome-copy">
+                        <span class="eyebrow">YOUR WORKSPACE</span>
+                        <h1>Good day, <span id="dashboardName">Employee</span>!</h1>
+                        <p>
+                            Welcome to your employee dashboard. Manage your
+                            profile, attendance and leave requests in one place.
+                        </p>
+                    </div>
+                    <div class="welcome-decoration" aria-hidden="true">✦</div>
+                </section>
+
+                <!-- Employee Details -->
+                <section class="employee-overview">
+
+                    <div class="employee-panel">
+                        <div class="section-heading">
+                            <div>
+                                <span class="eyebrow">YOUR INFORMATION</span>
+                                <h2>Employee Overview</h2>
+                            </div>
+                            <a href="profile.html" class="text-link">View profile →</a>
+                        </div>
+
+                        <div class="employee-details-grid">
+                            <div class="detail-item">
+                                <span>Employee ID</span>
+                                <strong id="dashboardEmployeeId">Not assigned</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Department</span>
+                                <strong id="dashboardDepartment">Not assigned</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Designation</span>
+                                <strong id="dashboardDesignation">Employee</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Email address</span>
+                                <strong id="dashboardEmail">Not available</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>Phone number</span>
+                                <strong id="dashboardPhone">Not available</strong>
+                            </div>
+                        </div>
+
+                        <a href="profile.html" class="secondary-button">
+                            Edit / View Profile
+                        </a>
+                    </div>
+
+                    <div class="attendance-panel">
+                        <div class="panel-icon">▦</div>
+                        <span class="eyebrow">ATTENDANCE SUMMARY</span>
+                        <h2>Your Attendance</h2>
+                        <div class="attendance-rate" id="attendancePercentage">0%</div>
+                        <p>Based on recorded attendance</p>
+
+                        <div class="attendance-mini-stats">
+                            <div>
+                                <strong id="presentDays">0</strong>
+                                <span>Present</span>
+                            </div>
+                            <div>
+                                <strong id="absentDays">0</strong>
+                                <span>Absent</span>
+                            </div>
+                            <div>
+                                <strong id="totalDays">0</strong>
+                                <span>Recorded days</span>
+                            </div>
+                        </div>
+
+                        <a href="attendance.html" class="panel-link">
+                            View attendance history →
+                        </a>
+                    </div>
+                </section>
+
+
+<!-- MY PERSONAL QR CODE -->
+<section class="employee-panel" style="margin-top:25px; text-align:center;">
+    <span class="eyebrow">EMPLOYEE ID</span>
+    <h2>My Personal QR Code</h2>
+
+    <p>Use this QR code at the company entrance for attendance.</p>
+
+    <div id="employeeQRCode"
+         style="display:flex; justify-content:center; margin:25px auto;">
+    </div>
+
+    <p><strong id="employeeQRId"></strong></p>
+
+    <button type="button"
+            class="secondary-button"
+            onclick="printMyEmployeeQR()">
+        Print My QR ID Card
+    </button>
+</section>
+
+
+                <!-- Quick Actions -->
+                <section class="employee-actions-section">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">QUICK ACCESS</span>
+                            <h2>Your Workspace</h2>
+                        </div>
+                        <p>Choose an action to get started.</p>
+                    </div>
+
+                    <div class="employee-action-grid">
+
+                        <a href="profile.html" class="employee-action-card">
+                            <div class="action-icon icon-blue">♙</div>
+                            <h3>My Profile</h3>
+                            <p>View your personal and employment details.</p>
+                            <span class="action-link">View profile →</span>
+                        </a>
+
+                        <div class="employee-action-card">
+                            <div class="action-icon icon-green">✓</div>
+                            <h3>Mark Attendance</h3>
+                            <p>Record your attendance for today.</p>
+                            <button type="button"
+                                class="action-button button-green"
+                                onclick="markMyAttendance('Present')">
+                                Mark Present →
+                            </button>
+                        </div>
+
+                        <a href="leave.html" class="employee-action-card">
+                            <div class="action-icon icon-orange">▣</div>
+                            <h3>Leave Requests</h3>
+                            <p>Apply for leave and check your request status.</p>
+                            <span class="action-link">Apply for leave →</span>
+                        </a>
+
+                        <a href="department.html" class="employee-action-card">
+                            <div class="action-icon icon-purple">▤</div>
+                            <h3>Department</h3>
+                            <p>View department information.</p>
+                            <span class="action-link">View department →</span>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- Helpful Information -->
+                <section class="dashboard-notice">
+                    <div class="notice-icon">i</div>
+                    <div>
+                        <strong>Stay up to date</strong>
+                        <p>
+                            Check your attendance regularly and review the status
+                            of your leave requests. Contact your administrator
+                            if your employee details need correction.
+                        </p>
+                    </div>
+                </section>
+
+                <footer class="employee-footer">
+                    Employee Management System
+                    <span>Employee Portal</span>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const employee = getActiveEmployee();
+
+            if (!employee) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            loadMyEmployeeQRCode(employee);
+
+            const name = employee.name || "Employee";
+
+            document.getElementById("dashboardName").textContent = name;
+            document.getElementById("sidebarEmployeeName").textContent = name;
+            document.getElementById("topbarEmployeeName").textContent = name;
+
+            const initial = name.trim().charAt(0).toUpperCase() || "E";
+
+            ["sidebarAvatar", "topbarAvatar", "welcomeAvatar"].forEach(id => {
+                document.getElementById(id).textContent = initial;
+            });
+
+            document.getElementById("dashboardEmployeeId").textContent =
+                employee.id || "Not assigned";
+
+            document.getElementById("dashboardDepartment").textContent =
+                employee.department || "Not assigned";
+
+            document.getElementById("dashboardDesignation").textContent =
+                employee.designation || "Employee";
+
+            document.getElementById("dashboardEmail").textContent =
+                employee.email || "Not available";
+
+            document.getElementById("dashboardPhone").textContent =
+                employee.phone || "Not available";
+
+            // Populate attendance statistics using existing project data.
+            loadEmployeeAttendanceSummary();
+        });
+    </script>
+
+</body>
+</html>

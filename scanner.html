@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee QR Attendance Scanner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        .scanner-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        #reader {
+            width: 100%;
+            max-width: 400px;
+            margin: 25px auto;
+        }
+
+        .scan-result {
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            background: #f1f5f9;
+        }
+
+        .scan-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            background: #123b68;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .entry-mode {
+            color: #15803d;
+        }
+
+        .exit-mode {
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="scanner-container">
+
+    <h1>Employee Attendance Scanner</h1>
+
+    <h2 id="scannerMode"></h2>
+
+    <p>Scan your employee ID card QR code.</p>
+
+    <div id="reader"></div>
+
+    <div class="scan-result" id="scanResult">
+        Waiting for employee scan...
+    </div>
+
+    <button class="scan-button" onclick="startScanner()">
+        Scan Next Employee
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+
+    const modeElement = document.getElementById("scannerMode");
+
+    if (mode === "entry") {
+        modeElement.textContent = "EMPLOYEE ENTRY";
+        modeElement.className = "entry-mode";
+    } else if (mode === "exit") {
+        modeElement.textContent = "EMPLOYEE EXIT";
+        modeElement.className = "exit-mode";
+    } else {
+        modeElement.textContent = "Invalid Scanner Mode";
+    }
+
+    let scanner;
+    let processing = false;
+
+    function startScanner() {
+
+        if (mode !== "entry" && mode !== "exit") {
+            alert("Invalid scanner mode.");
+            return;
+        }
+
+        if (scanner) {
+            scanner.clear().catch(() => {});
+        }
+
+        processing = false;
+
+        document.getElementById("scanResult").innerHTML =
+            "Waiting for employee scan...";
+
+        scanner = new Html5Qrcode("reader");
+
+        scanner.start(
+            { facingMode: "environment" },
+            {
+                fps: 10,
+                qrbox: { width: 250, height: 250 }
+            },
+            async function(decodedText) {
+
+                if (processing) return;
+
+                processing = true;
+
+                try {
+                    const result = processEmployeeQRScan(
+                        decodedText,
+                        mode
+                    );
+
+                    document.getElementById("scanResult").innerHTML =
+                        result.message;
+
+                } catch (error) {
+
+                    document.getElementById("scanResult").textContent =
+                        "Scanning failed. Please try again.";
+
+                }
+
+                await scanner.stop();
+            }
+        ).catch(error => {
+
+            document.getElementById("scanResult").textContent =
+                "Camera error: " + error;
+        });
+    }
+
+    startScanner();
+</script>
+
+</body>
+</html>

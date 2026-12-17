@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | Employee Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .attendance-page {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .attendance-header {
+            margin-bottom: 25px;
+        }
+
+        .attendance-header h1 {
+            color: #243b64;
+            margin-bottom: 8px;
+        }
+
+        .attendance-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .attendance-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+            border-top: 4px solid #2563eb;
+        }
+
+        .attendance-card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 12px;
+        }
+
+        .attendance-card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .present-card { border-top-color: #16a34a; }
+        .absent-card { border-top-color: #dc2626; }
+        .total-card { border-top-color: #2563eb; }
+        .rate-card { border-top-color: #9333ea; }
+
+        .attendance-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .attendance-section h2 {
+            color: #243b64;
+            margin-top: 0;
+        }
+
+        .attendance-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .attendance-table th {
+            background: #243b64;
+            color: white;
+        }
+
+        .status-present {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .status-absent {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .attendance-note {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        @media (max-width: 800px) {
+            .attendance-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 450px) {
+            .attendance-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="attendance-page">
+
+        <a href="employee.html" class="back-link">
+            &larr; Back to Employee Dashboard
+        </a>
+
+        <header class="attendance-header">
+            <h1 style="color: #ffffff;">My Attendance</h1>
+            <p>
+                Welcome, <strong id="attendanceEmployeeName">Employee</strong>.
+                Review your attendance summary and daily records.
+            </p>
+        </header>
+
+        <section class="attendance-cards">
+            <div class="attendance-card present-card">
+                <h3>Present Days</h3>
+                <p id="presentDays">0</p>
+            </div>
+
+            <div class="attendance-card absent-card">
+                <h3>Absent Days</h3>
+                <p id="absentDays">0</p>
+            </div>
+
+            <div class="attendance-card total-card">
+                <h3>Total Recorded Days</h3>
+                <p id="totalDays">0</p>
+            </div>
+
+            <div class="attendance-card rate-card">
+                <h3>Attendance Percentage</h3>
+                <p id="attendancePercentage">0%</p>
+            </div>
+        </section>
+
+        <section class="attendance-section">
+            <h2>Date-wise Attendance</h2>
+
+
+            <div class="attendance-table-wrapper">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeAttendanceHistory">
+                        <tr>
+                            <td colspan="4">Loading attendance records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="attendance-note">
+                Attendance percentage is calculated from recorded days only.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
